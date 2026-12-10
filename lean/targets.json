@@ -24,6 +24,30 @@
           "value": "该问题确定由四个泡利关联量构造的三量子比特关联度量在固定二分割乘积态上的精确上界，允许两个因子为混态。"
         }
       },
+      "review": {
+        "boundary_cases": "Mixed and pure factors, singular density matrices, and an attaining density product all lie in the stated domain. Each local frame must contain two unit orthogonal vectors.",
+        "correspondence": {
+          "conclusion": "The target requests both the universal inequality with upper bound one half and an existential density product with equality, in the proof direction.",
+          "correspondence": "Each quoted frozen README excerpt and each frozen Target.lean fragment occurs verbatim in its file. The decoded publication fields and saved KaTeX run were checked against these clauses and the cited paper.",
+          "definitions": "Section I, Eq. (1), and §V.B, Eqs. (27)–(30), supply the Pauli spins, trace expectation, independent frames, four-correlator difference and the half-supremum of its modulus.",
+          "hypotheses": "Section V.C specifies the product across A|BC. The target takes arbitrary positive semidefinite trace-one complex factors of dimensions two and four.",
+          "reviewer": "site-review-NuF1AotGSvtatqXzaMFo7q-tTXwPoQ9IKpGRynhTv1Y",
+          "scope": "The frozen proposition fixes A|BC. The paper states relabeled cuts by symmetry and treats global convexity and the ceiling on convex mixtures as further questions.",
+          "source_statement": "Wu, Zhong and Wu, arXiv:2605.02876v3, §V.C, Eq. (37), p. 7, gives the one-half supremum, identifies an attaining example and explicitly leaves the analytic proof of the exact constant open."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the listed objects locally. The solution cites the existing fixed TrureTuring result, with proof elaboration assigned to the problem-repository CI.",
+        "domains": "Real Euclidean direction vectors, complex qubit density matrices on A and BC, real-valued correlators, and three independently chosen ordered orthonormal frame pairs.",
+        "evidence": {
+          "audit_sha256": "190d9eea3d94dd14e624dc87d7862bb0064b1b81c50f67c92929d3163434e35b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "22229227b0ee7881629c875b31076923019ee56770b6dcd4e15ffc6f9623685a"
+        },
+        "nonvacuity": "Cartesian-axis pairs give admissible frames. Normalized identity matrices give valid factors. The paper gives the basis-state times Bell-state product as an attaining density example.",
+        "preparer": "site-publication-229dcc8b79985bcb62ef99812d19e45d09a17e7e",
+        "reviewer": "site-review-NuF1AotGSvtatqXzaMFo7q-tTXwPoQ9IKpGRynhTv1Y",
+        "source_sha256": "d6f710d6382f057411ad3031c255849649fd6878a77c31640528aacdcc31e680",
+        "target_digest": "caec224aabdcebd986b978612e5d92fbbf9d1c720eef2344abb227d99c365109"
+      },
       "source": {
         "authors": [
           "Shengjun Wu",
@@ -36,7 +60,7 @@
         "revision": "229dcc8b79985bcb62ef99812d19e45d09a17e7e",
         "sha256": "d6f710d6382f057411ad3031c255849649fd6878a77c31640528aacdcc31e680"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "caec224aabdcebd986b978612e5d92fbbf9d1c720eef2344abb227d99c365109"
     }
   }
