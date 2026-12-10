@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a direction $n\\in\\mathbb R^3$, let $\\sigma_n=n_xX+n_yY+n_zZ$, where $X,Y,Z$ are the Pauli matrices. For a three-qubit density matrix $\\rho$, write",
+      "id": "spin",
+      "lean_fragment": "noncomputable def WZWGHZ.spin (a : WZWGHZ.Direction) :\n    Matrix WZWGHZ.Qubit WZWGHZ.Qubit ℂ :=\n  let r : EuclideanSpace ℝ (Fin 3) := WithLp.toLp 2 (fun i => 2 * a i)\n  let t : ℝ := 0\n  !![((t + r 2 : ℝ) : ℂ) / 2, ((r 0 : ℂ) - (r 1 : ℂ) * Complex.I) / 2;\n     ((r 0 : ℂ) + (r 1 : ℂ) * Complex.I) / 2, ((t - r 2 : ℝ) : ℂ) / 2]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nE_\\rho(a,b,c)=\\operatorname{Re}\\operatorname{Tr}\\!\\left[(\\sigma_a\\otimes\\sigma_b\\otimes\\sigma_c)\\rho\\right].\n$$",
+      "id": "correlator",
+      "lean_fragment": "noncomputable def WZWGHZ.expect {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ A : Matrix n n ℂ) : ℝ :=\n  (Matrix.trace (A * ρ)).re\n\nnoncomputable def WZWGHZ.observable (a b c : WZWGHZ.Direction) :\n    Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ :=\n  WZWGHZ.spin a ⊗ₖ (WZWGHZ.spin b ⊗ₖ WZWGHZ.spin c)\n\nnoncomputable def WZWGHZ.E (ρ : Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ)\n    (a b c : WZWGHZ.Direction) : ℝ :=\n  WZWGHZ.expect ρ (WZWGHZ.observable a b c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose an ordered orthonormal pair of directions independently at each site, denoted by $(a_1,a_2)$, $(b_1,b_2)$ and $(c_1,c_2)$. Set",
+      "id": "local-frames",
+      "lean_fragment": "  {v | ∃ a₁ a₂ b₁ b₂ c₁ c₂,\n    Orthonormal ℝ (![WithLp.toLp 2 a₁, WithLp.toLp 2 a₂] :\n      Fin 2 → EuclideanSpace ℝ (Fin 3)) ∧\n    Orthonormal ℝ (![WithLp.toLp 2 b₁, WithLp.toLp 2 b₂] :\n      Fin 2 → EuclideanSpace ℝ (Fin 3)) ∧\n    Orthonormal ℝ (![WithLp.toLp 2 c₁, WithLp.toLp 2 c₂] :\n      Fin 2 → EuclideanSpace ℝ (Fin 3)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I_\\star(\\rho) &= E_\\rho(a_1,b_1,c_1) - E_\\rho(a_1,b_2,c_2)\\,E_\\rho(a_2,b_1,c_2)\\,E_\\rho(a_2,b_2,c_1),\\\\",
+      "id": "istar",
+      "lean_fragment": "noncomputable def WZWGHZ.Istar (ρ : Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ)\n    (a₁ a₂ b₁ b₂ c₁ c₂ : WZWGHZ.Direction) : ℝ :=\n  WZWGHZ.E ρ a₁ b₁ c₁ -\n    WZWGHZ.E ρ a₁ b₂ c₂ * WZWGHZ.E ρ a₂ b₁ c₂ * WZWGHZ.E ρ a₂ b₂ c₁",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E_{\\mathrm{GHZ}}(\\rho) &= \\tfrac12\\sup \\lvert I_\\star(\\rho)\\rvert.\n\\end{aligned}\n$$\nHere the supremum is over all such triples of pairs, and $I_\\star(\\rho)$ in the display is evaluated at the chosen triple.",
+      "id": "eghz",
+      "lean_fragment": "def WZWGHZ.values (ρ : Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ) : Set ℝ :=\n  {v | ∃ a₁ a₂ b₁ b₂ c₁ c₂,\n    Orthonormal ℝ (![WithLp.toLp 2 a₁, WithLp.toLp 2 a₂] :\n      Fin 2 → EuclideanSpace ℝ (Fin 3)) ∧\n    Orthonormal ℝ (![WithLp.toLp 2 b₁, WithLp.toLp 2 b₂] :\n      Fin 2 → EuclideanSpace ℝ (Fin 3)) ∧\n    Orthonormal ℝ (![WithLp.toLp 2 c₁, WithLp.toLp 2 c₂] :\n      Fin 2 → EuclideanSpace ℝ (Fin 3)) ∧\n    v = |WZWGHZ.Istar ρ a₁ a₂ b₁ b₂ c₁ c₂|}\n\nnoncomputable def WZWGHZ.EGHZ (ρ : Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ) : ℝ :=\n  (1 / 2) * sSup (WZWGHZ.values ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The systems $A,B,C$ are qubits. The factors $\\rho_A$ and $\\rho_{BC}$ are arbitrary positive semidefinite complex matrices of trace one, of size $2\\times 2$ and $4\\times 4$ respectively. The state in the bound is their tensor product across the fixed partition $A\\mid BC$.",
+      "id": "density-domain",
+      "lean_fragment": "  (∀ (ρA : Matrix WZWGHZ.Qubit WZWGHZ.Qubit ℂ)\n      (ρBC : Matrix WZWGHZ.TwoQubits WZWGHZ.TwoQubits ℂ),\n    WZWGHZ.IsDensity ρA → WZWGHZ.IsDensity ρBC →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every pair of density matrices $\\rho_A,\\rho_{BC}$ satisfies\n$$\nE_{\\mathrm{GHZ}}(\\rho_A\\otimes\\rho_{BC})\\le \\tfrac12.\n$$",
+      "id": "universal-upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ (ρA : Matrix WZWGHZ.Qubit WZWGHZ.Qubit ℂ)\n      (ρBC : Matrix WZWGHZ.TwoQubits WZWGHZ.TwoQubits ℂ),\n    WZWGHZ.IsDensity ρA → WZWGHZ.IsDensity ρBC →\n      WZWGHZ.EGHZ (ρA ⊗ₖ ρBC) ≤ 1 / 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that equality holds for some such pair.",
+      "id": "attainment",
+      "lean_fragment": "  (∃ (ρA : Matrix WZWGHZ.Qubit WZWGHZ.Qubit ℂ)\n      (ρBC : Matrix WZWGHZ.TwoQubits WZWGHZ.TwoQubits ℂ),\n    WZWGHZ.IsDensity ρA ∧ WZWGHZ.IsDensity ρBC ∧\n      WZWGHZ.EGHZ (ρA ⊗ₖ ρBC) = 1 / 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-229dcc8b79985bcb62ef99812d19e45d09a17e7e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks for the one-half upper bound for every such density product and for an attaining product, expressing the sharp supremum in Eq. (37).",
+      "credit": "Shengjun Wu, Kaichen Zhong and Jeffery Wu define the measure, give the coarser analytic estimate and report the sharp value with an attaining example. The fixed TrureTuring declaration supplies the formal proof of the bound and attainment.",
+      "motivation": "The four-correlator measure gives the exact ceiling for three-qubit density products across A|BC, including mixed factors and entanglement within the BC block.",
+      "statement": "For a direction $n\\in\\mathbb R^3$, let $\\sigma_n=n_xX+n_yY+n_zZ$, where $X,Y,Z$ are the Pauli matrices. For a three-qubit density matrix $\\rho$, write\n$$\nE_\\rho(a,b,c)=\\operatorname{Re}\\operatorname{Tr}\\!\\left[(\\sigma_a\\otimes\\sigma_b\\otimes\\sigma_c)\\rho\\right].\n$$\n\nChoose an ordered orthonormal pair of directions independently at each site, denoted by $(a_1,a_2)$, $(b_1,b_2)$ and $(c_1,c_2)$. Set\n$$\n\\begin{aligned}\nI_\\star(\\rho) &= E_\\rho(a_1,b_1,c_1) - E_\\rho(a_1,b_2,c_2)\\,E_\\rho(a_2,b_1,c_2)\\,E_\\rho(a_2,b_2,c_1),\\\\\nE_{\\mathrm{GHZ}}(\\rho) &= \\tfrac12\\sup \\lvert I_\\star(\\rho)\\rvert.\n\\end{aligned}\n$$\nHere the supremum is over all such triples of pairs, and $I_\\star(\\rho)$ in the display is evaluated at the chosen triple.\n\nProve that every pair of density matrices $\\rho_A,\\rho_{BC}$ satisfies\n$$\nE_{\\mathrm{GHZ}}(\\rho_A\\otimes\\rho_{BC})\\le \\tfrac12.\n$$\nand that equality holds for some such pair.",
+      "title": "Sharp Greenberger–Horne–Zeilinger measure bound on A|BC density products"
+    },
+    "zh": {
+      "contribution": "冻结命题要求对所有此类张量积证明二分之一上界，并给出至少一对达到该值的密度因子。这两项合起来刻画式 (37) 的尖锐上确界。",
+      "credit": "Shengjun Wu、Kaichen Zhong 和 Jeffery Wu 定义该度量，给出较粗的解析上界，并报告尖锐值及取等例。固定的 TrureTuring 声明形式化证明上界和可达性。",
+      "motivation": "这个问题确定四个泡利关联量构成的三量子比特度量在固定 A|BC 划分下的精确上界。两个密度因子均可为混态，BC 内部允许纠缠。",
+      "statement": "对方向 $n\\in\\mathbb R^3$，令 $\\sigma_n=n_xX+n_yY+n_zZ$，其中 $X,Y,Z$ 为泡利矩阵。对三量子比特密度矩阵 $\\rho$，记\n$$\nE_\\rho(a,b,c)=\\operatorname{Re}\\operatorname{Tr}\\!\\left[(\\sigma_a\\otimes\\sigma_b\\otimes\\sigma_c)\\rho\\right].\n$$\n\n在三个站点各自独立选取一对有序标准正交方向，记为 $(a_1,a_2)$、$(b_1,b_2)$ 和 $(c_1,c_2)$。定义\n$$\n\\begin{aligned}\nI_\\star(\\rho) &= E_\\rho(a_1,b_1,c_1) - E_\\rho(a_1,b_2,c_2)\\,E_\\rho(a_2,b_1,c_2)\\,E_\\rho(a_2,b_2,c_1),\\\\\nE_{\\mathrm{GHZ}}(\\rho) &= \\tfrac12\\sup \\lvert I_\\star(\\rho)\\rvert.\n\\end{aligned}\n$$\n上确界取遍上述三对方向的所有选择，式中的 $I_\\star(\\rho)$ 在选定的三对方向上计算。\n\n证明任意一对密度矩阵 $\\rho_A,\\rho_{BC}$ 都满足\n$$\nE_{\\mathrm{GHZ}}(\\rho_A\\otimes\\rho_{BC})\\le \\tfrac12.\n$$\n并且存在一对这样的密度矩阵使等号成立。",
+      "title": "Greenberger–Horne–Zeilinger 度量在 A|BC 密度矩阵张量积上的最优上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062502-F5F5-WuZhongWuGHZMeasureSharpABCBound",
+  "review_scope": {
+    "boundary_cases": "Mixed and pure factors, singular density matrices, and an attaining density product all lie in the stated domain. Each local frame must contain two unit orthogonal vectors.",
+    "correspondence": {
+      "conclusion": "The target requests both the universal inequality with upper bound one half and an existential density product with equality, in the proof direction.",
+      "correspondence": "Each quoted frozen README excerpt and each frozen Target.lean fragment occurs verbatim in its file. The decoded publication fields and saved KaTeX run were checked against these clauses and the cited paper.",
+      "definitions": "Section I, Eq. (1), and §V.B, Eqs. (27)–(30), supply the Pauli spins, trace expectation, independent frames, four-correlator difference and the half-supremum of its modulus.",
+      "hypotheses": "Section V.C specifies the product across A|BC. The target takes arbitrary positive semidefinite trace-one complex factors of dimensions two and four.",
+      "reviewer": "site-review-NuF1AotGSvtatqXzaMFo7q-tTXwPoQ9IKpGRynhTv1Y",
+      "scope": "The frozen proposition fixes A|BC. The paper states relabeled cuts by symmetry and treats global convexity and the ceiling on convex mixtures as further questions.",
+      "source_statement": "Wu, Zhong and Wu, arXiv:2605.02876v3, §V.C, Eq. (37), p. 7, gives the one-half supremum, identifies an attaining example and explicitly leaves the analytic proof of the exact constant open."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the listed objects locally. The solution cites the existing fixed TrureTuring result, with proof elaboration assigned to the problem-repository CI.",
+    "domains": "Real Euclidean direction vectors, complex qubit density matrices on A and BC, real-valued correlators, and three independently chosen ordered orthonormal frame pairs.",
+    "nonvacuity": "Cartesian-axis pairs give admissible frames. Normalized identity matrices give valid factors. The paper gives the basis-state times Bell-state product as an attaining density example.",
+    "preparer": "site-publication-229dcc8b79985bcb62ef99812d19e45d09a17e7e",
+    "reviewer": "site-review-NuF1AotGSvtatqXzaMFo7q-tTXwPoQ9IKpGRynhTv1Y",
+    "source_sha256": "d6f710d6382f057411ad3031c255849649fd6878a77c31640528aacdcc31e680",
+    "target_digest": "caec224aabdcebd986b978612e5d92fbbf9d1c720eef2344abb227d99c365109"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shengjun Wu",
+      "Kaichen Zhong",
+      "Jeffery Wu"
+    ],
+    "locator": "arXiv:2605.02876v3, §V.C, Eq. (37), p. 7. The domain is specified under ‘Biseparable states’ on p. 6 and the measure is defined in §V.B, Eqs. (27)–(30), p. 6.",
+    "path": "README.md",
+    "prior_credit": "Wu, Zhong, and Wu give the coarser analytic upper bound in Eq. (36), report the numerical sharp value in Eq. (37), and identify an attaining example. The fixed TrureTuring declaration GHZMeasureBiseparableBound.result proves the upper bound and attainment for all A|BC density products.",
+    "revision": "229dcc8b79985bcb62ef99812d19e45d09a17e7e",
+    "sha256": "d6f710d6382f057411ad3031c255849649fd6878a77c31640528aacdcc31e680"
+  },
+  "source_digest": "d6f710d6382f057411ad3031c255849649fd6878a77c31640528aacdcc31e680",
+  "sources": {
+    "README.md": {
+      "sha256": "d6f710d6382f057411ad3031c255849649fd6878a77c31640528aacdcc31e680"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Kronecker ComplexOrder MatrixOrder\n\nabbrev WZWGHZ.Qubit := Fin 2\nabbrev WZWGHZ.TwoQubits := Fin 2 × Fin 2\nabbrev WZWGHZ.ThreeQubits := Fin 2 × (Fin 2 × Fin 2)\nabbrev WZWGHZ.Direction := Fin 3 → ℝ\n\ndef WZWGHZ.IsDensity {n : Type*} [Fintype n] (ρ : Matrix n n ℂ) : Prop :=\n  ρ.PosSemidef ∧ Matrix.trace ρ = 1\n\n/-- The spin observable nₓ X + nᵧ Y + n_z Z in Bloch coordinates. -/\nnoncomputable def WZWGHZ.spin (a : WZWGHZ.Direction) :\n    Matrix WZWGHZ.Qubit WZWGHZ.Qubit ℂ :=\n  let r : EuclideanSpace ℝ (Fin 3) := WithLp.toLp 2 (fun i => 2 * a i)\n  let t : ℝ := 0\n  !![((t + r 2 : ℝ) : ℂ) / 2, ((r 0 : ℂ) - (r 1 : ℂ) * Complex.I) / 2;\n     ((r 0 : ℂ) + (r 1 : ℂ) * Complex.I) / 2, ((t - r 2 : ℝ) : ℂ) / 2]\n\nnoncomputable def WZWGHZ.expect {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ A : Matrix n n ℂ) : ℝ :=\n  (Matrix.trace (A * ρ)).re\n\nnoncomputable def WZWGHZ.observable (a b c : WZWGHZ.Direction) :\n    Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ :=\n  WZWGHZ.spin a ⊗ₖ (WZWGHZ.spin b ⊗ₖ WZWGHZ.spin c)\n\nnoncomputable def WZWGHZ.E (ρ : Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ)\n    (a b c : WZWGHZ.Direction) : ℝ :=\n  WZWGHZ.expect ρ (WZWGHZ.observable a b c)\n\nnoncomputable def WZWGHZ.Istar (ρ : Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ)\n    (a₁ a₂ b₁ b₂ c₁ c₂ : WZWGHZ.Direction) : ℝ :=\n  WZWGHZ.E ρ a₁ b₁ c₁ -\n    WZWGHZ.E ρ a₁ b₂ c₂ * WZWGHZ.E ρ a₂ b₁ c₂ * WZWGHZ.E ρ a₂ b₂ c₁\n\ndef WZWGHZ.values (ρ : Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ) : Set ℝ :=\n  {v | ∃ a₁ a₂ b₁ b₂ c₁ c₂,\n    Orthonormal ℝ (![WithLp.toLp 2 a₁, WithLp.toLp 2 a₂] :\n      Fin 2 → EuclideanSpace ℝ (Fin 3)) ∧\n    Orthonormal ℝ (![WithLp.toLp 2 b₁, WithLp.toLp 2 b₂] :\n      Fin 2 → EuclideanSpace ℝ (Fin 3)) ∧\n    Orthonormal ℝ (![WithLp.toLp 2 c₁, WithLp.toLp 2 c₂] :\n      Fin 2 → EuclideanSpace ℝ (Fin 3)) ∧\n    v = |WZWGHZ.Istar ρ a₁ a₂ b₁ b₂ c₁ c₂|}\n\nnoncomputable def WZWGHZ.EGHZ (ρ : Matrix WZWGHZ.ThreeQubits WZWGHZ.ThreeQubits ℂ) : ℝ :=\n  (1 / 2) * sSup (WZWGHZ.values ρ)\n\ndef wishpool_target_prop : Prop :=\n  (∀ (ρA : Matrix WZWGHZ.Qubit WZWGHZ.Qubit ℂ)\n      (ρBC : Matrix WZWGHZ.TwoQubits WZWGHZ.TwoQubits ℂ),\n    WZWGHZ.IsDensity ρA → WZWGHZ.IsDensity ρBC →\n      WZWGHZ.EGHZ (ρA ⊗ₖ ρBC) ≤ 1 / 2) ∧\n  (∃ (ρA : Matrix WZWGHZ.Qubit WZWGHZ.Qubit ℂ)\n      (ρBC : Matrix WZWGHZ.TwoQubits WZWGHZ.TwoQubits ℂ),\n    WZWGHZ.IsDensity ρA ∧ WZWGHZ.IsDensity ρBC ∧\n      WZWGHZ.EGHZ (ρA ⊗ₖ ρBC) = 1 / 2)\n",
+    "state": "preparing",
+    "target_digest": "caec224aabdcebd986b978612e5d92fbbf9d1c720eef2344abb227d99c365109"
+  },
+  "target_id": "proposition"
+}

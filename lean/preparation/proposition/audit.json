@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "On Cartesian unit directions the formula gives X, Y and Z. On the zero vector the linear formula evaluates to zero.",
+      "clause": "spin",
+      "conclusion": "The matrix is the linear combination of the three standard Pauli matrices with the matching Cartesian components.",
+      "definitions": "Substituting t = 0 and r = 2a into the matrix gives diagonal entries a_z and −a_z and off-diagonal entries a_x ∓ i a_y.",
+      "dependencies": "The target uses Mathlib complex matrices and real Euclidean coordinates to give the Pauli combination explicitly.",
+      "hypotheses": "The entries use real coordinates embedded in complex matrices. No density hypothesis is needed to define a spin observable.",
+      "nonvacuity": "The standard Cartesian vectors are real three-vectors and are available as measurement directions.",
+      "quantifiers": "The real three-vector can vary freely in the spin definition. The frames later require unit measurement directions.",
+      "scope_and_credit": "The spin convention is the one introduced by Wu, Zhong and Wu in the notation preceding Eq. (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This definition applies to mixed and rank-deficient states. At the maximally mixed state each three-body Pauli expectation vanishes.",
+      "clause": "correlator",
+      "conclusion": "The Lean definitions compute the stated real-valued three-body Pauli correlator with rho inside the trace.",
+      "definitions": "The observable tensors the Pauli spins in A, B, C order. The expectation takes the real part of the trace of observable times state.",
+      "dependencies": "The right-associated Kronecker indices implement the paper’s ordered tensor product, and Mathlib supplies trace and the real projection.",
+      "hypotheses": "The tensor product uses the three qubit factors and a complex density matrix. Hermiticity of the state and spins makes the trace real.",
+      "nonvacuity": "For the computational basis product state, the correlator of three Z spins equals one.",
+      "quantifiers": "One direction is supplied for each labeled site, and one three-qubit density matrix is supplied for the expectation.",
+      "scope_and_credit": "Equation (1) and the following trace formula are the paper’s definitions of the observable and expectation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A parallel or zero vector cannot be paired as an orthonormal frame entry. Different sites may use the same pair.",
+      "clause": "local-frames",
+      "conclusion": "The three conjunctions define precisely the frame domain of the paper’s independent-frame optimisation.",
+      "definitions": "The three Fin 2 families of Euclidean vectors send indices zero and one to the first and second entries of each written pair.",
+      "dependencies": "Mathlib Orthonormal on EuclideanSpace uses the real inner product and enforces a unit norm for each entry.",
+      "hypotheses": "Each local pair consists of two orthogonal unit vectors in real dimension three. No condition identifies directions at different sites.",
+      "nonvacuity": "The Cartesian x and z axes give an admissible pair at each party, so the frame domain is nonempty.",
+      "quantifiers": "Six directions are chosen as three labeled, ordered pairs. Each pair is free to vary independently with its own orthonormal constraint.",
+      "scope_and_credit": "The independent local frames are introduced in §V.B for the optimised measure used in Eq. (37).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If one correlator in the product term vanishes, the functional reduces to the 111 correlator.",
+      "clause": "istar",
+      "conclusion": "The raw functional is the real signed difference in Eq. (27). Its absolute value is taken at the measure stage.",
+      "definitions": "The correlator at 111 is followed by subtraction of the product of the correlators at 122, 212 and 221.",
+      "dependencies": "The functional uses the target’s single correlator definition for each term and ordinary real multiplication and subtraction.",
+      "hypotheses": "All four correlators are computed at the same state, using the same labeled pair at each site throughout.",
+      "nonvacuity": "The paper’s displayed operator choices in Eq. (28) supply admissible Pauli strings for all four terms.",
+      "quantifiers": "At a fixed state, the functional takes the six labeled directions of the three selected local frames.",
+      "scope_and_credit": "This is the independent-frame I-star of Wu, Zhong and Wu in Eq. (27), with the operators listed in Eq. (28).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All values are nonnegative. Closed boundary values such as zero remain in scope, and the half factor is applied after optimisation.",
+      "clause": "eghz",
+      "conclusion": "One half times the real supremum of the admissible absolute values is the quantity defined by Eq. (30).",
+      "definitions": "The set contains the modulus of I-star for each admitted frame triple, and the outer scalar is one half.",
+      "dependencies": "Mathlib sSup on the reals represents the supremum of this nonempty bounded set of absolute values.",
+      "hypotheses": "The axes give at least one frame; on densities the four correlators each have modulus at most one, so the modulus of the signed four-correlator expression is bounded by two.",
+      "nonvacuity": "The same pair of Cartesian unit axes can be chosen at all three sites, giving a value for every density state.",
+      "quantifiers": "For each state the supremum ranges over all admissible triples of ordered local pairs, with the state held fixed.",
+      "scope_and_credit": "Wu, Zhong and Wu define the independent-frame measure in Eq. (30) and evaluate its product-density ceiling in Eq. (37).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure projectors, maximally mixed factors, and other rank-deficient density matrices satisfy the same domain definition.",
+      "clause": "density-domain",
+      "conclusion": "The scoped state is one Kronecker product across the fixed cut, with the BC matrix allowed to describe entanglement within BC.",
+      "definitions": "Fin 2 gives dimension two and Fin 2 × Fin 2 dimension four. IsDensity is positive semidefiniteness together with trace one.",
+      "dependencies": "The matrix index abbreviations and IsDensity at Target.lean lines 5–11 define the domain of the two quantifiers.",
+      "hypotheses": "Each factor is complex, positive semidefinite and trace one. Either factor may be rank deficient or mixed.",
+      "nonvacuity": "The two normalized identity matrices give valid factors, and the paper supplies a pure-factor example as well.",
+      "quantifiers": "The two factors range independently over all density matrices on A and BC of the specified dimensions.",
+      "scope_and_credit": "The subsection on biseparable states writes rho as rho_A tensor rho_BC for this cut. The cross-cut mixture question is treated in §V.D.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison is non-strict and admits ties. The separate equality witness shows that no smaller upper bound is valid.",
+      "clause": "universal-upper-bound",
+      "conclusion": "The first conjunct gives E_GHZ of each product at most one half, the upper-bound direction of the asserted sharp supremum.",
+      "definitions": "The function evaluated is the half-supremum of the absolute independent-frame functional on the Kronecker product.",
+      "dependencies": "The tensor and the optimised measure are the definitions in the frozen target. The fixed upstream result states the matching first conjunct.",
+      "hypotheses": "Both antecedents require valid density factors on their respective spaces. There is no purity or convexity premise in the frozen statement.",
+      "nonvacuity": "The paper’s computational-basis and Bell density product is in the universal domain, as are mixed density products.",
+      "quantifiers": "For every complex matrix on A and every complex matrix on BC satisfying their density predicates, the same upper bound applies.",
+      "scope_and_credit": "Equation (36) gives a coarser analytic estimate. Eq. (37) reports the proposed exact constant and leaves its analytic proof open in v3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality at the boundary value one half is exact and does not merely assert that products approach it.",
+      "clause": "attainment",
+      "conclusion": "The second conjunct gives actual attainment, as asserted by the paper with its Bell-product example.",
+      "definitions": "Attainment is equality of the optimised measure of one tensor-product state with one half.",
+      "dependencies": "The fixed upstream result exports this existential conjunct. Its end names basisZeroDensity and bellDensity and concludes bell_attainment.",
+      "hypotheses": "The witness satisfies the same dimensions and density constraints as the universally quantified factors.",
+      "nonvacuity": "The paper specifies the projector onto the computational basis state on A and the Phi-plus Bell projector on BC.",
+      "quantifiers": "There exists a single pair of factors, one for A and one for BC, satisfying both density predicates and the exact equality.",
+      "scope_and_credit": "The example is from Wu, Zhong and Wu. The separate fixed TrureTuring result formalises the attainment and universal bound together.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "22229227b0ee7881629c875b31076923019ee56770b6dcd4e15ffc6f9623685a",
+  "repository": "lean4human/L4H-20261210-062502-F5F5-WuZhongWuGHZMeasureSharpABCBound",
+  "reviewer_operation": "site-review-NuF1AotGSvtatqXzaMFo7q-tTXwPoQ9IKpGRynhTv1Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English source and equivalent Chinese statement give the spin, trace correlator, three independent orthonormal pairs, signed four-correlator functional, normalized supremum, positive semidefinite trace-one product domain, universal upper bound and existence of an attaining product. Each operative clause is linked to exact frozen source and Lean substrings and follows the cited definitions or assertion in the paper. The fixed cut is A|BC, as in the first statement of Eq. (37).",
+  "source_digest": "d6f710d6382f057411ad3031c255849649fd6878a77c31640528aacdcc31e680",
+  "target_id": "proposition"
+}
