@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062502-F5F5-WuZhongWuGHZMeasureSharpABCBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a direction $n\\in\\mathbb R^3$, let $\\sigma_n=n_xX+n_yY+n_zZ$, where $X,Y,Z$ are the Pauli matrices. For a three-qubit density matrix $\\rho$, write\n$$\nE_\\rho(a,b,c)=\\operatorname{Re}\\operatorname{Tr}\\!\\left[(\\sigma_a\\otimes\\sigma_b\\otimes\\sigma_c)\\rho\\right].\n$$\n\nChoose an ordered orthonormal pair of directions independently at each site, denoted by $(a_1,a_2)$, $(b_1,b_2)$ and $(c_1,c_2)$. Set\n$$\n\\begin{aligned}\nI_\\star(\\rho) &= E_\\rho(a_1,b_1,c_1) - E_\\rho(a_1,b_2,c_2)\\,E_\\rho(a_2,b_1,c_2)\\,E_\\rho(a_2,b_2,c_1),\\\\\nE_{\\mathrm{GHZ}}(\\rho) &= \\tfrac12\\sup \\lvert I_\\star(\\rho)\\rvert.\n\\end{aligned}\n$$\nHere the supremum is over all such triples of pairs, and $I_\\star(\\rho)$ in the display is evaluated at the chosen triple.\n\nProve that every pair of density matrices $\\rho_A,\\rho_{BC}$ satisfies\n$$\nE_{\\mathrm{GHZ}}(\\rho_A\\otimes\\rho_{BC})\\le \\tfrac12.\n$$\nand that equality holds for some such pair.",
+          "title": "Sharp Greenberger–Horne–Zeilinger measure bound on A|BC density products",
+          "value": "This gives the exact ceiling for a three-qubit correlation measure built from four Pauli correlators when the state factors across a specified bipartition, allowing mixed factors."
+        },
+        "zh": {
+          "statement": "对方向 $n\\in\\mathbb R^3$，令 $\\sigma_n=n_xX+n_yY+n_zZ$，其中 $X,Y,Z$ 为泡利矩阵。对三量子比特密度矩阵 $\\rho$，记\n$$\nE_\\rho(a,b,c)=\\operatorname{Re}\\operatorname{Tr}\\!\\left[(\\sigma_a\\otimes\\sigma_b\\otimes\\sigma_c)\\rho\\right].\n$$\n\n在三个站点各自独立选取一对有序标准正交方向，记为 $(a_1,a_2)$、$(b_1,b_2)$ 和 $(c_1,c_2)$。定义\n$$\n\\begin{aligned}\nI_\\star(\\rho) &= E_\\rho(a_1,b_1,c_1) - E_\\rho(a_1,b_2,c_2)\\,E_\\rho(a_2,b_1,c_2)\\,E_\\rho(a_2,b_2,c_1),\\\\\nE_{\\mathrm{GHZ}}(\\rho) &= \\tfrac12\\sup \\lvert I_\\star(\\rho)\\rvert.\n\\end{aligned}\n$$\n上确界取遍上述三对方向的所有选择，式中的 $I_\\star(\\rho)$ 在选定的三对方向上计算。\n\n证明任意一对密度矩阵 $\\rho_A,\\rho_{BC}$ 都满足\n$$\nE_{\\mathrm{GHZ}}(\\rho_A\\otimes\\rho_{BC})\\le \\tfrac12.\n$$\n并且存在一对这样的密度矩阵使等号成立。",
+          "title": "Greenberger–Horne–Zeilinger 度量在 A|BC 密度矩阵张量积上的最优上界",
+          "value": "该问题确定由四个泡利关联量构造的三量子比特关联度量在固定二分割乘积态上的精确上界，允许两个因子为混态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shengjun Wu",
+          "Kaichen Zhong",
+          "Jeffery Wu"
+        ],
+        "locator": "arXiv:2605.02876v3, §V.C, Eq. (37), p. 7. The domain is specified under ‘Biseparable states’ on p. 6 and the measure is defined in §V.B, Eqs. (27)–(30), p. 6.",
+        "path": "README.md",
+        "prior_credit": "Wu, Zhong, and Wu give the coarser analytic upper bound in Eq. (36), report the numerical sharp value in Eq. (37), and identify an attaining example. The fixed TrureTuring declaration GHZMeasureBiseparableBound.result proves the upper bound and attainment for all A|BC density products.",
+        "revision": "229dcc8b79985bcb62ef99812d19e45d09a17e7e",
+        "sha256": "d6f710d6382f057411ad3031c255849649fd6878a77c31640528aacdcc31e680"
+      },
+      "state": "preparing",
+      "target_digest": "caec224aabdcebd986b978612e5d92fbbf9d1c720eef2344abb227d99c365109"
+    }
+  }
 }
